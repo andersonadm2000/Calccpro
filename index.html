@@ -16,6 +16,10 @@
 
   <title>CalccPro</title>
 
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
       
   
   <style>
@@ -62,6 +66,16 @@
     .btn-key { cursor: pointer; }
     .btn-key:focus-visible, button:focus-visible { outline: 2px solid #818cf8; outline-offset: 2px; }
     [data-zid="calculator"] { max-width: 28rem; }
+
+
+    /* Overlay em tela cheia independente do CDN */
+    #secret-overlay{position:fixed;inset:0;z-index:60;background:#020617;display:flex;flex-direction:column}
+    #secret-overlay.hidden{display:none!important}
+    #secret-toolbar{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.5rem .75rem;background:#020617;border-bottom:1px solid #1e293b;flex-shrink:0}
+    #secret-frame-wrap{position:relative;flex:1;min-height:0}
+    #secret-iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+    #secret-loading{position:absolute;inset:0;z-index:65;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.75rem;background:#020617;color:#cbd5e1}
+    #secret-loading.hidden{display:none!important}
 
     @keyframes slideUp {
       from {
@@ -201,7 +215,7 @@
       </div>
     </div>
 
-    <div class="relative flex-1 min-h-0">
+    <div id="secret-frame-wrap" class="relative flex-1 min-h-0">
       <div id="secret-loading" class="absolute inset-0 z-[65] flex flex-col items-center justify-center gap-3 bg-slate-950 text-slate-300">
         <span style="font-size:28px">⏳</span>
         <p class="text-sm font-medium">Carregando…</p>
