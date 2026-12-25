@@ -8,8 +8,7 @@
 
   <link rel="canonical" href="https://calccpro.pages.dev/">
 
-  <meta name="title" content="CalccPro">
-  <meta name="description" content="CalccPro - FX-991 Simulator">
+    <meta name="description" content="CalccPro - FX-991 Simulator">
   <meta property="og:title" content="CalccPro">
   <meta property="og:description" content="CalccPro - FX-991 Simulator">
   <meta property="og:url" content="https://calccpro.pages.dev/">
@@ -17,32 +16,8 @@
 
   <title>CalccPro</title>
 
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Plus Jakarta Sans', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            brand: {
-              50: '#f0f3ff',
-              400: '#818cf8',
-              500: '#6366f1',
-              600: '#4f46e5',
-            }
-          }
-        }
-      }
-    }
-  </script>
-
+      
+  
   <style>
     body {
       background: radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.15) 0%, transparent 40%),
@@ -79,6 +54,15 @@
       border-radius: 9999px;
     }
 
+
+    /* CSS minimo inline (versao publicada sem CDN) */
+    * { box-sizing: border-box; }
+    body { font-family: ui-sans-system, system-ui, 'Segoe UI', Roboto, sans-serif; }
+    .font-mono, #main-display, #expression-display, #deg-rad-toggle { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .btn-key { cursor: pointer; }
+    .btn-key:focus-visible, button:focus-visible { outline: 2px solid #818cf8; outline-offset: 2px; }
+    [data-zid="calculator"] { max-width: 28rem; }
+
     @keyframes slideUp {
       from {
         opacity: 0;
@@ -98,7 +82,7 @@
 
 <body class="min-h-screen flex flex-col items-center justify-center p-3 sm:p-6 text-slate-100 relative overflow-x-hidden">
 
-  <div id="calculator-container" class="w-full max-w-md glass-panel rounded-3xl p-5 sm:p-6 relative overflow-hidden transition-all duration-300">
+  <div id="calculator-container" data-zid="calculator" class="w-full max-w-md glass-panel rounded-3xl p-5 sm:p-6 relative overflow-hidden transition-all duration-300">
 
     <div class="absolute -top-20 -left-20 w-40 h-40 bg-indigo-500/20 rounded-full blur-3xl pointer-events-none"></div>
     <div class="absolute -bottom-20 -right-20 w-40 h-40 bg-purple-500/20 rounded-full blur-3xl pointer-events-none"></div>
@@ -106,7 +90,7 @@
     <div class="flex items-center justify-between mb-4 px-1">
       <div class="flex items-center gap-2">
         <span class="p-2 bg-indigo-500/10 rounded-xl text-indigo-400 border border-indigo-500/20">
-          <i class="fa-solid fa-calculator text-xs"></i>
+          <span style="font-size:14px">🧮</span>
         </span>
 
         <div>
@@ -129,11 +113,11 @@
     </div>
 
     <div class="bg-slate-950/80 rounded-2xl p-4 mb-4 border border-slate-800/80 text-right shadow-inner relative group">
-      <div id="expression-display" class="h-6 text-xs text-indigo-300/70 font-mono overflow-x-auto whitespace-nowrap custom-scrollbar mb-1 flex items-center justify-end">
+      <div id="expression-display" data-zid="expression-display" class="h-6 text-xs text-indigo-300/70 font-mono overflow-x-auto whitespace-nowrap custom-scrollbar mb-1 flex items-center justify-end">
         0
       </div>
 
-      <div id="main-display" class="text-3xl sm:text-4xl font-bold font-mono text-slate-100 overflow-x-auto whitespace-nowrap custom-scrollbar tracking-tight leading-none py-1">
+      <div id="main-display" data-zid="main-display" class="text-3xl sm:text-4xl font-bold font-mono text-slate-100 overflow-x-auto whitespace-nowrap custom-scrollbar tracking-tight leading-none py-1">
         0
       </div>
     </div>
@@ -143,7 +127,7 @@
       <button onclick="pressKey('CLEAR')" class="btn-key col-span-2 bg-red-500/15 hover:bg-red-500/25 text-red-400 font-semibold p-3 rounded-xl border border-red-500/20 active:bg-red-500/30">AC</button>
 
       <button onclick="pressKey('DEL')" class="btn-key bg-slate-800/80 hover:bg-slate-700/80 text-amber-400 font-semibold p-3 rounded-xl border border-slate-700/50">
-        <i class="fa-solid fa-delete-left"></i>
+        ⌫
       </button>
 
       <button onclick="pressKey('(')" class="btn-key bg-slate-800/60 hover:bg-slate-700/60 text-indigo-300 font-medium p-3 rounded-xl border border-slate-700/40">(</button>
@@ -189,21 +173,49 @@
   </div>
 
   <!-- Overlay de navegação -->
-  <div id="secret-overlay" class="fixed inset-0 z-[60] bg-slate-950 hidden">
+  <div id="secret-overlay" data-zid="secret-overlay" class="fixed inset-0 z-[60] bg-slate-950 hidden flex flex-col">
 
-    <button
-      onclick="closeSecretOverlay()"
-      class="absolute top-4 right-4 z-[70] w-11 h-11 rounded-full bg-slate-900/90 border border-slate-700 text-slate-300 hover:text-white hover:bg-slate-800 transition flex items-center justify-center shadow-xl"
-      aria-label="Fechar">
-      <i class="fa-solid fa-xmark text-lg"></i>
-    </button>
+    <div id="secret-toolbar" data-zid="secret-toolbar" class="relative z-[70] flex items-center justify-between gap-2 px-3 py-2 bg-slate-950 border-b border-slate-800 shrink-0">
+      <div class="flex items-center gap-2 min-w-0">
+        <button
+          onclick="closeSecretOverlay()"
+          class="w-10 h-10 shrink-0 rounded-full bg-slate-900 border border-slate-700 text-slate-300 hover:text-white hover:bg-slate-800 transition flex items-center justify-center"
+          aria-label="Voltar">
+          ←
+        </button>
+        <span id="secret-title" class="text-xs font-semibold text-slate-200 truncate">Conteúdo</span>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          id="btn-reload" onclick="reloadSecret()"
+          class="h-10 px-3 rounded-full bg-slate-900 border border-slate-700 text-slate-300 hover:text-white hover:bg-slate-800 transition flex items-center gap-1.5 text-xs font-semibold"
+          aria-label="Recarregar">
+          ↻<span class="hidden sm:inline">Recarregar</span>
+        </button>
+        <button
+          id="btn-opentab" onclick="openCurrentInTab()"
+          class="h-10 px-3 rounded-full bg-indigo-500/20 border border-indigo-500/40 text-indigo-300 hover:bg-indigo-500/30 transition flex items-center gap-1.5 text-xs font-semibold"
+          aria-label="Abrir em nova aba">
+          ⤢<span class="hidden sm:inline">Nova aba</span>
+        </button>
+      </div>
+    </div>
 
-    <iframe
-      id="secret-iframe"
-      class="absolute inset-0 w-full h-full border-0"
-      src="about:blank"
-      allowfullscreen>
-    </iframe>
+    <div class="relative flex-1 min-h-0">
+      <div id="secret-loading" class="absolute inset-0 z-[65] flex flex-col items-center justify-center gap-3 bg-slate-950 text-slate-300">
+        <span style="font-size:28px">⏳</span>
+        <p class="text-sm font-medium">Carregando…</p>
+        <p id="secret-loading-url" class="text-[11px] font-mono text-slate-500 break-all px-6 text-center"></p>
+      </div>
+
+      <iframe
+        id="secret-iframe"
+        class="absolute inset-0 w-full h-full border-0 bg-white"
+        src="about:blank"
+        allowfullscreen
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
 
     <div
       id="creator-badges"
@@ -215,7 +227,7 @@
         rel="noopener noreferrer"
         class="flex items-center gap-2 bg-slate-900/90 text-white px-3.5 py-2 rounded-full border border-indigo-500/40 shadow-2xl backdrop-blur-md transition-all duration-300 hover:scale-105 active:scale-95">
 
-        <i class="fa-brands fa-github text-indigo-400 text-lg"></i>
+        <span>🐙</span>
 
         <span class="text-xs font-semibold text-slate-200">
           Código-fonte aberto e verificado
@@ -228,7 +240,7 @@
         rel="noopener noreferrer"
         class="flex items-center gap-2 bg-slate-900/90 text-white px-3.5 py-2 rounded-full border border-pink-500/40 shadow-2xl backdrop-blur-md transition-all duration-300 hover:scale-105 active:scale-95">
 
-        <i class="fa-brands fa-instagram text-pink-500 text-lg"></i>
+        <span>📸</span>
 
         <span class="text-xs font-semibold text-slate-200">
           @p.rochaxy_
@@ -244,17 +256,24 @@
     let isEvaluated = false;
     let isDegMode = true;
     let badgeTimer;
+    let overlayOpen = false;
+    let currentSecretUrl = "";
+    let currentSecretTitle = "";
+    let loadingTimer = null;
 
+    // mode: 'iframe' embute na janela; 'tab' abre em nova aba.
+    // Decide pelo header do destino: CrazyGames (X-Frame-Options SAMEORIGIN),
+    // Poki (CSP frame-ancestors) e a proxy (SAMEORIGIN) bloqueiam iframe.
     const SECRET_TRIGGERS = {
-      "0000=": "https://invisiproxy.com/ultraviolet",
-      "+0001=": "https://www.crazygames.com/br/",
-      "+0002=": "https://poki.com/br/fps",
-      "+0003=": "https://rebrand.ly/361875",
-      "+0004=": "https://rebrand.ly/41dba1",
-      "+0005=": "https://rebrand.ly/100a7e",
-      "+1917=": "https://rebrand.ly/154f5b",
-      "++1917=": "https://rebrand.ly/9376f3",
-      "+++1917=": "https://rebrand.ly/46d953"
+      "0000=":   { url: "https://invisiproxy.com/",                    mode: "tab",    title: "Proxy" },
+      "+0001=":  { url: "https://www.crazygames.com/br/",              mode: "tab",    title: "CrazyGames" },
+      "+0002=":  { url: "https://poki.com/br/fps",                     mode: "tab",    title: "Poki" },
+      "+0003=":  { url: "https://freegames.io/",                       mode: "iframe", title: "FreeGames.io" },
+      "+0004=":  { url: "https://drift-hunters.com/",                  mode: "iframe", title: "Drift Hunters" },
+      "+0005=":  { url: "https://openttdonline.com/",                  mode: "iframe", title: "OpenTTD Online" },
+      "+1917=":  { url: "https://www.clickjogos.com.br/jogos-de-cozinhar/bartender-a-mistura-perfeita", mode: "iframe", title: "Click Jogos" },
+      "++1917=": { url: "https://classicgamezone.com/",                mode: "iframe", title: "Classic Game Zone" },
+      "+++1917=":{ url: "https://www.jogos360.com.br/",                mode: "iframe", title: "Jogos360" }
     };
 
     const mainDisplay = document.getElementById("main-display");
@@ -263,6 +282,11 @@
 
     const secretOverlay = document.getElementById("secret-overlay");
     const secretIframe = document.getElementById("secret-iframe");
+    const secretToolbar = document.getElementById("secret-toolbar");
+    const secretTitle = document.getElementById("secret-title");
+    const secretLoading = document.getElementById("secret-loading");
+    const secretLoadingUrl = document.getElementById("secret-loading-url");
+    const btnReload = document.getElementById("btn-reload");
     const creatorBadges = document.getElementById("creator-badges");
 
     function toggleAngleMode() {
@@ -270,20 +294,57 @@
       degRadToggle.innerText = isDegMode ? "DEG" : "RAD";
     }
 
-    function openSecretOverlay(url) {
+    function showLoading(url) {
+      secretLoading.classList.remove("hidden");
+      secretLoadingUrl.textContent = url;
+      clearTimeout(loadingTimer);
+      // Se em 8s o onload nao disparar, o destino provavelmente bloqueou o iframe.
+      loadingTimer = setTimeout(() => {
+        if (overlayOpen && currentSecretUrl) {
+          secretLoading.querySelector("p").textContent =
+            "Demorando… se ficar em branco, use “Nova aba” aqui em cima.";
+        }
+      }, 8000);
+    }
+
+    function hideLoading() {
+      secretLoading.classList.add("hidden");
+      clearTimeout(loadingTimer);
+    }
+
+    function openInTab(url, title) {
+      // window.open precisa vir do clique do usuario; aqui vem do Enter/botao, ok.
+      const w = window.open(url, "_blank", "noopener");
+      if (!w) {
+        // Popup bloqueado: mostra a URL pra copiar/abrir manualmente.
+        mainDisplay.innerText = "Popup bloqueado";
+        expressionDisplay.innerText = title + ": " + url;
+      }
+    }
+
+    function openSecretOverlay(url, title, mode) {
       clearTimeout(badgeTimer);
+      currentSecretUrl = url;
+      currentSecretTitle = title || url;
+      secretTitle.textContent = currentSecretTitle;
+
+      if (mode === "tab") {
+        openInTab(url, currentSecretTitle);
+        return;
+      }
+
+      overlayOpen = true;
+      secretOverlay.classList.remove("hidden");
+      secretToolbar.classList.remove("hidden");
+      btnReload.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
 
       secretIframe.src = "about:blank";
-
-      secretOverlay.classList.remove("hidden");
-
-      setTimeout(() => {
-        secretIframe.src = url;
-      }, 50);
+      showLoading(url);
+      setTimeout(() => { secretIframe.src = url; }, 50);
 
       creatorBadges.classList.remove("opacity-0");
       creatorBadges.classList.add("opacity-100");
-
       badgeTimer = setTimeout(() => {
         creatorBadges.classList.remove("opacity-100");
         creatorBadges.classList.add("opacity-0");
@@ -292,13 +353,38 @@
 
     function closeSecretOverlay() {
       clearTimeout(badgeTimer);
-
+      overlayOpen = false;
+      currentSecretUrl = "";
+      hideLoading();
       secretIframe.src = "about:blank";
-
       secretOverlay.classList.add("hidden");
+      document.body.style.overflow = "";
+    }
 
-      creatorBadges.classList.remove("opacity-0");
-      creatorBadges.classList.add("opacity-100");
+    function reloadSecret() {
+      if (!currentSecretUrl) return;
+      showLoading(currentSecretUrl);
+      secretIframe.src = "about:blank";
+      setTimeout(() => { secretIframe.src = currentSecretUrl; }, 50);
+    }
+
+    function openCurrentInTab() {
+      if (!currentSecretUrl) return;
+      window.open(currentSecretUrl, "_blank", "noopener");
+    }
+
+    secretIframe.addEventListener("load", () => {
+      if (overlayOpen && secretIframe.src !== "about:blank") hideLoading();
+    });
+
+    // Token DEL: apaga a funcao inteira (sin(, sqrt(, ...) e nao 1 letra.
+    function deleteToken(expr) {
+      const funcs = ["sqrt(", "sin(", "cos(", "tan(", "log(", "ln("];
+      for (const f of funcs) {
+        if (expr.endsWith(f)) return expr.slice(0, -f.length);
+      }
+      if (expr.endsWith("Ans")) return expr.slice(0, -3);
+      return expr.slice(0, -1);
     }
 
     function pressKey(key) {
@@ -307,7 +393,8 @@
         const secretCode = expression + "=";
 
         if (Object.prototype.hasOwnProperty.call(SECRET_TRIGGERS, secretCode)) {
-          openSecretOverlay(SECRET_TRIGGERS[secretCode]);
+          const s = SECRET_TRIGGERS[secretCode];
+          openSecretOverlay(s.url, s.title, s.mode);
           return;
         }
       }
@@ -327,7 +414,7 @@
           expressionDisplay.innerText = "0";
           isEvaluated = false;
         } else {
-          expression = expression.slice(0, -1);
+          expression = deleteToken(expression);
           mainDisplay.innerText = expression || "0";
         }
         return;
@@ -372,7 +459,7 @@
     }
 
     function factorial(n) {
-      if (n < 0) return NaN;
+      if (n < 0 || !Number.isInteger(n)) return NaN;
       if (n === 0 || n === 1) return 1;
 
       let res = 1;
@@ -396,56 +483,134 @@
       return Math.tan(isDegMode ? x * (Math.PI / 180) : x);
     }
 
+    // Avaliador sem eval/new Function (bloqueados pela CSP da pagina publicada):
+    // tokeniza e resolve via shunting-yard com funcoes matematicas.
     function evaluateExpression(expr) {
+      const tokens = [];
+      let i = 0;
+      const MATH_FUNCS = {
+        'sin(':   (x) => sin(x),
+        'cos(':   (x) => cos(x),
+        'tan(':   (x) => tan(x),
+        'sqrt(':  (x) => Math.sqrt(x),
+        'log(':   (x) => Math.log10(x),
+        'ln(':    (x) => Math.log(x),
+        'factorial(': (x) => factorial(x)
+      };
+      while (i < expr.length) {
+        const ch = expr[i];
+        if (ch === ' ') { i++; continue; }
+        let matchedFunc = null;
+        for (const fname of Object.keys(MATH_FUNCS)) {
+          if (expr.startsWith(fname, i)) { matchedFunc = fname; break; }
+        }
+        if (matchedFunc) { tokens.push(matchedFunc); i += matchedFunc.length; continue; }
+        if (ch === 'π') { tokens.push(Math.PI); i++; continue; }
+        if (ch === 'e') { tokens.push(Math.E); i++; continue; }
+        if ((ch >= '0' && ch <= '9') || ch === '.') {
+          let num = '';
+          while (i < expr.length && ((expr[i] >= '0' && expr[i] <= '9') || expr[i] === '.')) { num += expr[i]; i++; }
+          tokens.push(parseFloat(num));
+          continue;
+        }
+        if (ch === '(') { tokens.push('('); i++; continue; }
+        if (ch === ')') { tokens.push(')'); i++; continue; }
+        if (ch === '×') { tokens.push('*'); i++; continue; }
+        if (ch === '÷') { tokens.push('/'); i++; continue; }
+        if (ch === '+' || ch === '-' || ch === '*' || ch === '/' || ch === '^' || ch === '%') {
+          tokens.push(ch); i++; continue;
+        }
+        if (ch === '!') { tokens.push('factorial('); tokens.push('#wrap'); tokens.push(')'); i++; continue; }
+        throw new Error('Caractere invalido: ' + ch);
+      }
+      if (!tokens.length) throw new Error('Expressao vazia');
 
-      let parsed = expr
-        .replace(/×/g, '*')
-        .replace(/÷/g, '/')
-        .replace(/π/g, 'Math.PI')
-        .replace(/\be\b/g, 'Math.E')
-        .replace(/sqrt\(/g, 'Math.sqrt(')
-        .replace(/sin\(/g, 'sin(')
-        .replace(/cos\(/g, 'cos(')
-        .replace(/tan\(/g, 'tan(')
-        .replace(/log\(/g, 'Math.log10(')
-        .replace(/ln\(/g, 'Math.log(')
-        .replace(/\^/g, '**');
+      // sinal unario no inicio
+      if (tokens[0] === '-') { tokens.unshift(0); }
+      if (tokens[0] === '+') { tokens.shift(); }
 
-      parsed = parsed.replace(
-        /(\d+)!/g,
-        (_, num) => `factorial(${num})`
-      );
-
-      parsed = parsed.replace(
-        /(\d+(\.\d+)?)%/g,
-        '($1/100)'
-      );
-
-      const func = new Function(
-        'factorial',
-        'sin',
-        'cos',
-        'tan',
-        `return ${parsed};`
-      );
-
-      let res = func(
-        factorial,
-        sin,
-        cos,
-        tan
-      );
-
-      if (typeof res === 'number') {
-        if (!Number.isInteger(res)) {
-          res = Number(res.toFixed(8));
+      const PREC = { '+': 1, '-': 1, '*': 2, '/': 2, '^': 3 };
+      const output = [], ops = [];
+      let prevWasValue = false, prevWasFuncWrap = false;
+      for (let t = 0; t < tokens.length; t++) {
+        const tok = tokens[t];
+        if (typeof tok === 'number') {
+          output.push(tok); prevWasValue = true; prevWasFuncWrap = false;
+        } else if (tok === '#wrap') {
+          // marca fim do valor do fatorial: envolve o numero/grupo anterior
+          ops.push('#wrap');
+          prevWasFuncWrap = true;
+        } else if (MATH_FUNCS[tok]) {
+          ops.push(tok); prevWasValue = false; prevWasFuncWrap = false;
+        } else if (tok === '(') {
+          ops.push(tok); prevWasValue = false; prevWasFuncWrap = false;
+        } else if (tok === ')') {
+          while (ops.length && ops[ops.length - 1] !== '(') output.push(ops.pop());
+          if (!ops.length) throw new Error('Parentese desbalanceado');
+          ops.pop();
+          if (ops.length && MATH_FUNCS[ops[ops.length - 1]]) output.push(ops.pop());
+          prevWasValue = true; prevWasFuncWrap = false;
+        } else if (PREC[tok] !== undefined) {
+          // multiplicacao implicita: 2(3), )( , 2sin(
+          if (prevWasValue && (tok === '(' || MATH_FUNCS[tok])) output.push('*');
+          while (ops.length) {
+            const top = ops[ops.length - 1];
+            if (MATH_FUNCS[top] || top === '#wrap') { output.push(ops.pop()); continue; }
+            if (PREC[top] !== undefined && (PREC[top] > PREC[tok] || (PREC[top] === PREC[tok] && tok !== '^'))) {
+              output.push(ops.pop()); continue;
+            }
+            break;
+          }
+          ops.push(tok); prevWasValue = false; prevWasFuncWrap = false;
         }
       }
+      while (ops.length) {
+        const top = ops.pop();
+        if (top === '(' || top === ')') throw new Error('Parentese desbalanceado');
+        output.push(top);
+      }
 
+      // #wrap: fatorial pos-fixo aplicado ao ultimo valor da saida (ou grupo ja resolvido)
+      const stack = [];
+      for (const tok of output) {
+        if (typeof tok === 'number') { stack.push(tok); continue; }
+        if (tok === '#wrap') {
+          const v = stack.pop();
+          if (v === undefined) throw new Error('Fatorial sem valor');
+          stack.push(factorial(v));
+          continue;
+        }
+        if (MATH_FUNCS[tok]) {
+          const v = stack.pop();
+          if (v === undefined) throw new Error('Funcao sem argumento');
+          const r = MATH_FUNCS[tok](v);
+          if (typeof r !== 'number' || isNaN(r)) throw new Error('Erro na funcao');
+          stack.push(r);
+          continue;
+        }
+        const b = stack.pop(), a = stack.pop();
+        if (a === undefined || b === undefined) throw new Error('Operador sem operandos');
+        let r;
+        if (tok === '+') r = a + b;
+        else if (tok === '-') r = a - b;
+        else if (tok === '*') r = a * b;
+        else if (tok === '/') r = a / b;
+        else if (tok === '^') r = Math.pow(a, b);
+        if (r === undefined || isNaN(r)) throw new Error('Erro de calculo');
+        stack.push(r);
+      }
+      if (stack.length !== 1) throw new Error('Expressao invalida');
+      let res = stack[0];
+      if (!Number.isInteger(res)) res = Number(res.toFixed(8));
       return res;
     }
 
     document.addEventListener('keydown', (e) => {
+
+      if (overlayOpen) {
+        if (e.key === 'Escape') closeSecretOverlay();
+        return;
+      }
 
       if ((e.key >= '0' && e.key <= '9') || e.key === '.') {
         pressKey(e.key);
